@@ -2,7 +2,7 @@ require("dotenv").config(); // Load environment variables
 
 const express = require("express");
 const cors = require("cors");
-const SampleAppRouter = require('../Projects/sample/SampleRouter.cjs');
+const SacRouter = require('../Projects/sac/SacRouter.cjs');
 
 
 const app = express();
@@ -22,7 +22,7 @@ app.use((req, res, next) => {
 });
 
 
-app.use("/SampleApp", SampleAppRouter);
+app.use("/SacApp", SacRouter);
 
 
 
