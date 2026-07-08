@@ -88,7 +88,7 @@ const Header = () => {
         <div className={`mx-auto py-3 px-4 md:px-8 flex justify-between items-center transition-all duration-300 ${scrolled ? 'py-2' : 'py-3'}`}>
           {/* Logo with Divine Symbols */}
           <Link to="/" className="flex items-center space-x-3 group cursor-pointer">
-            <img src={logo} alt="" className={`h-15 w-15 md:h-15 md:w-12 transition-all duration-300 ${scrolled ? 'scale-90' : 'scale-100'}`} />
+            <img src={logo} alt="" className={`h-12 w-12 md:h-14 md:w-14 transition-all duration-300 ${scrolled ? 'scale-90' : 'scale-100'}`} />
             <h1 className={`text-2xl md:text-3xl font-serif font-bold bg-gradient-to-r from-amber-400 via-amber-300 to-amber-200 bg-clip-text text-transparent tracking-widest transition-all duration-300 ${scrolled ? 'scale-95' : 'scale-100'}`}>
               Sri Annai Crafts
             </h1>
