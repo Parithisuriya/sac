@@ -4,6 +4,7 @@ import { FaOm, FaPhoneAlt, FaInstagram, FaWhatsapp, FaEnvelope, FaTimes, FaAcces
 import { GiJewelCrown } from "react-icons/gi";
 import { MdMenu, MdOutlineWorkspacePremium, MdHome, MdCollections, MdContacts } from "react-icons/md";
 import { RiAncientGateFill } from "react-icons/ri";
+import logo from '../assets/logo-transparent.png';
 
 const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -84,13 +85,10 @@ const Header = () => {
         </div>
 
         {/* Main Header */}
-        <div className={`container mx-auto py-3 px-4 md:px-8 flex justify-between items-center transition-all duration-300 ${scrolled ? 'py-2' : 'py-3'}`}>
+        <div className={`mx-auto py-3 px-4 md:px-8 flex justify-between items-center transition-all duration-300 ${scrolled ? 'py-2' : 'py-3'}`}>
           {/* Logo with Divine Symbols */}
           <Link to="/" className="flex items-center space-x-3 group cursor-pointer">
-            <div className="relative">
-              <GiJewelCrown className={`text-4xl md:text-5xl text-amber-500/90 group-hover:text-amber-400 transition-all duration-500 ${scrolled ? 'scale-90' : 'scale-100'}`} />
-              <MdOutlineWorkspacePremium className="absolute -top-1 -right-1 text-xs text-amber-300 animate-pulse" />
-            </div>
+            <img src={logo} alt="" className={`h-15 w-15 md:h-15 md:w-12 transition-all duration-300 ${scrolled ? 'scale-90' : 'scale-100'}`} />
             <h1 className={`text-2xl md:text-3xl font-serif font-bold bg-gradient-to-r from-amber-400 via-amber-300 to-amber-200 bg-clip-text text-transparent tracking-widest transition-all duration-300 ${scrolled ? 'scale-95' : 'scale-100'}`}>
               Sri Annai Crafts
             </h1>
