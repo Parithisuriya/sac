@@ -3,41 +3,25 @@ import HeroSection from '../framework/components/HeroSection';
 import DivineGallery from '../framework/components/DivineGallery';
 import CraftsmanshipProcess from '../framework/components/CraftsmanshipProcess';
 import DivineTestimonials from '../framework/components/DivineTestimonials';
+import galleryItems from '../data/gallery.json';
+import testimonials from '../data/testimonials.json';
+import SocialIcons from '../framework/components/SocialIcon';
 
 const HomePage = () => {
-  const galleryItems = [
-    {
-      image: '/images/statue1.jpg',
-      title: 'Lord Nataraja',
-      material: 'Panchaloha (5 sacred metals)',
-      description: '36" tall, 18kg, consecrated in Chidambaram temple'
-    },
-    // Add more items...
-  ];
-
-  const testimonials = [
-    {
-      text: 'The divine energy from this Nataraja statue transformed our home temple. The craftsmanship is beyond words.',
-      initials: 'RK',
-      name: 'Rajesh Kumar',
-      location: 'Chennai, India'
-    },
-    // Add more testimonials...
-  ];
-
   return (
     <MainLayout>
-      <HeroSection 
-        title="Divine Panchaloha Creations" 
-        subtitle="Handcrafted sacred statues with Vedic precision since 1892" 
-        imageUrl="/images/hero-bg.jpg" 
-      />
-      
-      <DivineGallery items={galleryItems} />
-      
-      <CraftsmanshipProcess />
-      
-      <DivineTestimonials testimonials={testimonials} />
+      <div className="min-h-screen bg-[#060301] text-white">
+        <HeroSection />
+
+        <div className="relative">
+          <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-transparent via-[#060301]/20 to-[#060301]" />
+          <DivineGallery items={galleryItems} />
+          <CraftsmanshipProcess />
+          <DivineTestimonials testimonials={testimonials} />
+        </div>
+      </div>
+
+      <SocialIcons />
     </MainLayout>
   );
 };

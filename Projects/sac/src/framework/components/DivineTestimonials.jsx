@@ -1,36 +1,51 @@
-import { FaQuoteLeft, FaQuoteRight } from 'react-icons/fa';
+import { FaQuoteLeft, FaQuoteRight, FaStar } from 'react-icons/fa';
 
 const DivineTestimonials = ({ testimonials }) => {
   return (
-    <section className="py-16 px-6 bg-gradient-to-b from-black to-[#0f0500]">
-      <div className="container mx-auto max-w-5xl">
-        <h2 className="text-3xl font-serif font-bold text-amber-300 text-center mb-12">
-          Divine Experiences
-        </h2>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <section className="px-6 py-24 sm:px-8 lg:px-10">
+      <div className="mx-auto max-w-7xl">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.35em] text-amber-300/80">
+            Client Stories
+          </p>
+          <h2 className="font-serif text-3xl text-white sm:text-4xl">
+            Families choose us for presence, craftsmanship, and peace.
+          </h2>
+          <p className="mt-4 text-lg leading-8 text-amber-50/70">
+            The experience of welcoming a sacred piece into the home is as meaningful as the piece itself.
+          </p>
+        </div>
+
+        <div className="mt-12 grid gap-6 lg:grid-cols-3">
           {testimonials.map((testimonial, index) => (
-            <div 
-              key={index} 
-              className="bg-gradient-to-br from-amber-900/10 to-amber-800/10 p-8 rounded-xl border border-amber-800/30 hover:border-amber-500/50 transition-all duration-500"
+            <article
+              key={index}
+              className="rounded-[1.5rem] border border-white/10 bg-[#100703]/90 p-6 shadow-[0_20px_60px_rgba(0,0,0,0.25)]"
             >
-              <div className="relative">
-                <FaQuoteLeft className="text-amber-500/30 text-3xl absolute -top-4 -left-2" />
-                <p className="text-amber-200 italic mb-6 pl-6">
-                  {testimonial.text}
-                </p>
-                <FaQuoteRight className="text-amber-500/30 text-3xl absolute -bottom-8 -right-2" />
+              <div className="flex items-center gap-1 text-amber-300">
+                {[...Array(5)].map((_, i) => (
+                  <FaStar key={i} className={i < testimonial.rating ? 'text-amber-300' : 'text-white/20'} />
+                ))}
               </div>
-              <div className="flex items-center mt-8">
-                <div className="w-12 h-12 rounded-full bg-amber-700/30 flex items-center justify-center mr-4">
-                  <span className="text-amber-300 text-xl">{testimonial.initials}</span>
-                </div>
+
+              <div className="mt-5 rounded-[1.25rem] border border-white/10 bg-black/20 p-4">
+                <FaQuoteLeft className="mb-3 text-amber-200/60" />
+                <p className="text-sm leading-7 text-amber-50/80">“{testimonial.text}”</p>
+                <FaQuoteRight className="ml-auto mt-3 text-amber-200/60" />
+              </div>
+
+              <div className="mt-6 flex items-center gap-4">
+                <img
+                  src={testimonial.statueImage}
+                  alt={testimonial.statueName}
+                  className="h-14 w-14 rounded-full border border-amber-300/30 object-cover"
+                />
                 <div>
-                  <h4 className="text-amber-300 font-medium">{testimonial.name}</h4>
-                  <p className="text-amber-400/80 text-sm">{testimonial.location}</p>
+                  <h3 className="font-semibold text-white">{testimonial.name}</h3>
+                  <p className="text-sm text-amber-200/70">{testimonial.location}</p>
                 </div>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>

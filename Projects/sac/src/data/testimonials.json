@@ -1,0 +1,56 @@
+[
+  {
+    "statueImage": "/images/statue1.jpg",
+    "statueName": "Vishnu Statue",
+    "text": "This divine statue has brought immense peace to our home. The craftsmanship is exceptional!",
+    "name": "Rajesh K.",
+    "initials": "RK",
+    "location": "Chennai",
+    "rating": 5
+  },
+  {
+    "statueImage": "https://wallpapers.com/images/hd/nataraja-dark-metallic-figurine-18h8g44xaidpp9vh.jpg",
+    "statueName": "Ganesha Idol", 
+    "text": "Absolutely love the positive energy this brings to our space. Highly recommended!",
+    "name": "Priya S.",
+    "initials": "PS",
+    "location": "Mumbai",
+    "rating": 5
+  },
+  {
+    "statueImage": "/images/statue3.jpg",
+    "statueName": "Shiva Lingam",
+    "text": "The attention to detail is remarkable. Truly a divine presence in our home.",
+    "name": "Amit P.",
+    "initials": "AP",
+    "location": "Delhi",
+    "rating": 5
+  },
+  {
+    "statueImage": "https://wallpapers.com/images/hd/nataraja-dark-metallic-figurine-18h8g44xaidpp9vh.jpg",
+    "statueName": "Lakshmi Statue",
+    "text": "Beautiful craftsmanship and amazing positive energy. Our family loves it!",
+    "name": "Sneha M.",
+    "initials": "SM",
+    "location": "Bangalore",
+    "rating": 5
+  },
+  {
+    "statueImage": "/images/statue5.jpg",
+    "statueName": "Krishna Idol",
+    "text": "Exceptional quality and spiritual presence. Worth every penny!",
+    "name": "Vikram R.",
+    "initials": "VR",
+    "location": "Hyderabad",
+    "rating": 5
+  },
+  {
+    "statueImage": "https://wallpapers.com/images/hd/nataraja-dark-metallic-figurine-18h8g44xaidpp9vh.jpg",
+    "statueName": "Saraswati Statue",
+    "text": "Perfect addition to our prayer room. The energy is palpable!",
+    "name": "Anjali T.",
+    "initials": "AT",
+    "location": "Kolkata",
+    "rating": 5
+  }
+]

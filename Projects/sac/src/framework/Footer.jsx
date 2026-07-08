@@ -77,10 +77,10 @@ const Footer = () => {
                 </span>
               </a>
               
-              <a href="mailto:vmpsarathy1@gmail.com" className="flex items-center group">
+              <a href="mailto:sriannaicrafts@gmail.com" className="flex items-center group">
                 <FaEnvelope className="text-xl mr-4 text-amber-400 group-hover:scale-110 transition-transform" />
                 <span className="group-hover:text-amber-200 transition-colors">
-                  <span className="block font-medium">vmpsarathy1@gmail.com</span>
+                  <span className="block font-medium">sriannaicrafts@gmail.com</span>
                   <span className="text-xs text-amber-400/70">Response within 24 hours</span>
                 </span>
               </a>
