@@ -8,7 +8,7 @@ const DivineTestimonials = ({ testimonials }) => {
           <p className="mb-3 text-sm font-semibold uppercase tracking-[0.35em] text-amber-300/80">
             Client Stories
           </p>
-          <h2 className="font-serif text-3xl text-white sm:text-4xl">
+          <h2 className="font-serif text-3xl text-amber-50 sm:text-4xl">
             Families choose us for presence, craftsmanship, and peace.
           </h2>
           <p className="mt-4 text-lg leading-8 text-amber-50/70">
@@ -41,7 +41,7 @@ const DivineTestimonials = ({ testimonials }) => {
                   className="h-14 w-14 rounded-full border border-amber-300/30 object-cover"
                 />
                 <div>
-                  <h3 className="font-semibold text-white">{testimonial.name}</h3>
+                  <h3 className="font-semibold text-amber-50">{testimonial.name}</h3>
                   <p className="text-sm text-amber-200/70">{testimonial.location}</p>
                 </div>
               </div>

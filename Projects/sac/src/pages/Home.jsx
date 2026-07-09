@@ -10,7 +10,7 @@ import SocialIcons from '../framework/components/SocialIcon';
 const HomePage = () => {
   return (
     <MainLayout>
-      <div className="min-h-screen bg-[#060301] text-white">
+      <div className="min-h-screen bg-[#060301] text-amber-50">
         <HeroSection />
 
         <div className="relative">

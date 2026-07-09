@@ -1,41 +1,17 @@
 import React, { useState } from 'react';
 import Header from '../framework/Header';
 import Footer from '../framework/Footer';
-import StatueCard from '../framework/statues/StatueCard';
-import FilterSection from '../framework/statues/FilterSection';
 import StatueDetailModal from '../framework/statues/StatueDetailModal';
 import HeroSection from '../framework/statues/HeroSection';
 import PremiumServices from '../framework/statues/PremiumServices';
-import { FaSearch, FaChevronLeft, FaChevronRight } from "react-icons/fa";
+import { FaSearch, FaStar, FaGem, FaRulerVertical, FaWeightHanging } from "react-icons/fa";
 
 const Statues = () => {
-    const [filters, setFilters] = useState({
-        category: '',
-        material: [],
-        minPrice: 0,
-        maxPrice: 100000,
-        search: ''
-    });
+    // const [activeCategory, setActiveCategory] = useState('');
+    const [search, setSearch] = useState('');
 
     const [selectedStatue, setSelectedStatue] = useState(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
-
-    // Sample data - replace with your actual data
-    const categories = [
-        { id: 'ganesha', name: 'Lord Ganesha' },
-        { id: 'krishna', name: 'Lord Krishna' },
-        { id: 'shiva', name: 'Lord Shiva' },
-        { id: 'vishnu', name: 'Lord Vishnu' },
-        { id: 'goddess', name: 'Goddess Devi' }
-    ];
-
-    const materials = [
-        { id: 'panchaloha', name: 'Panchaloha' },
-        { id: 'bronze', name: 'Bronze' },
-        { id: 'brass', name: 'Brass' },
-        { id: 'copper', name: 'Copper Sheet' },
-        { id: 'gold-plated brass', name: 'Gold-Plated Brass' }
-    ];
 
     const statues = [
         {
@@ -43,11 +19,10 @@ const Statues = () => {
             name: 'Panchaloha Ganesha Vigraha',
             description: 'Agama-compliant Lord Ganesha in five-metal alloy — ideal for home altar and temple prakaram.',
             fullDescription: 'This exquisitely cast Panchaloha Ganesha vigraha follows canonical tala proportions with hand-chiselled ornaments, sacred thread, and modaka attributes. Cast using the lost-wax Maduchchishtam tradition during an auspicious muhurtam, and finished with 40 days of hand-polishing.',
-            price: 24999,
-            originalPrice: 29999,
             material: 'Panchaloha',
             category: 'ganesha',
             rating: 4.8,
+            craft: 'Lost-Wax · Maduchchishtam',
             image: 'https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?ixlib=rb-4.0.3&auto=format&fit=crop&w=870&q=80',
             details: {
                 height: '18 inches',
@@ -61,10 +36,10 @@ const Statues = () => {
             name: 'Bronze Krishna — Muralidhara',
             description: 'Lord Krishna playing the divine flute, radiating shanti and prema in classic Chola bronze.',
             fullDescription: 'This mesmerising Muralidhara Krishna captures the eternal moment of divine music. Cast in premium bronze with gold-plated flute and crown details, this utsava vigraha brings sacred ambience to mandirs and meditation spaces alike.',
-            price: 18999,
             material: 'Bronze',
             category: 'krishna',
             rating: 4.9,
+            craft: 'Chola Bronze Tradition',
             image: 'https://images.unsplash.com/photo-1631549916768-4119c0ce8d12?ixlib=rb-4.0.3&auto=format&fit=crop&w=774&q=80',
             details: {
                 height: '24 inches',
@@ -78,12 +53,11 @@ const Statues = () => {
             name: 'Panchaloha Shiva — Dhyanalinga',
             description: 'Serene Lord Shiva in deep meditation — a moolavar-grade vigraha for temple sanctums.',
             fullDescription: 'This magnificent Shiva vigraha depicts the supreme deity in profound dhyana mudra. Hand-cast in authentic Panchaloha with silver-inlay third eye and serpent ornaments, embodying shanti, shakti, and spiritual transcendence.',
-            price: 32999,
-            originalPrice: 37999,
             material: 'Panchaloha',
             category: 'shiva',
             rating: 4.7,
             isPremium: true,
+            craft: 'Silver Inlay · Moolavar Grade',
             image: 'https://images.unsplash.com/photo-1621370273685-5b3f2d6b729d?ixlib=rb-4.0.3&auto=format&fit=crop&w=774&q=80',
             details: {
                 height: '22 inches',
@@ -97,10 +71,10 @@ const Statues = () => {
             name: 'Brass Lakshmi — Kamalasanam',
             description: 'Goddess of prosperity seated on lotus, in polished brass with gold kavasam finish.',
             fullDescription: 'This resplendent Goddess Lakshmi vigraha is crafted from temple-grade brass with 24K gold polish. Depicted in kamalasanam on a fully bloomed lotus with showering gold coins — the eternal symbol of abundance for home and business altars.',
-            price: 15999,
             material: 'Brass',
             category: 'goddess',
             rating: 4.6,
+            craft: '24K Gold Kavasam Finish',
             image: 'https://images.unsplash.com/photo-1593411190159-97ce634b5f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=870&q=80',
             details: {
                 height: '16 inches',
@@ -114,11 +88,11 @@ const Statues = () => {
             name: 'Panchaloha Vishnu — Chaturbhuja',
             description: 'Lord Vishnu in cosmic four-armed form — a grand vigraha for temple garbhagriha installation.',
             fullDescription: 'This awe-inspiring Chaturbhuja Vishnu vigraha is cast in sacred Panchaloha with hand-chased shankha, chakra, gada, and padma attributes. Every ornament follows Silpa Shastra prescriptions for moolavar installation in Vaishnava temples.',
-            price: 27999,
             material: 'Panchaloha',
             category: 'vishnu',
             rating: 4.9,
             isPremium: true,
+            craft: 'Silpa Shastra Prescribed',
             image: 'https://images.unsplash.com/photo-1598838071050-6efde0a57a6f?ixlib=rb-4.0.3&auto=format&fit=crop&w=870&q=80',
             details: {
                 height: '20 inches',
@@ -132,11 +106,10 @@ const Statues = () => {
             name: 'Copper Nataraja — Temple Panel',
             description: 'Hand-hammered copper repoussé Nataraja panel for sanctum backdrop and gopuram embellishment.',
             fullDescription: 'This museum-quality copper repoussé panel depicts Lord Nataraja in the cosmic dance of creation and dissolution. Hand-hammered by master craftsmen using traditional sheet-metal techniques — ideal for temple restoration and new construction projects.',
-            price: 12999,
-            originalPrice: 14999,
             material: 'Copper',
             category: 'shiva',
             rating: 4.5,
+            craft: 'Hand-Hammered Repoussé',
             image: 'https://images.unsplash.com/photo-1547996160-81dfa11a4b57?ixlib=rb-4.0.3&auto=format&fit=crop&w=774&q=80',
             details: {
                 height: '14 inches',
@@ -152,20 +125,9 @@ const Statues = () => {
         setIsModalOpen(true);
     };
 
-    // Filter statues based on selected filters
     const filteredStatues = statues.filter(statue => {
-        // Category filter
-        if (filters.category && statue.category !== filters.category) return false;
-
-        // Material filter
-        if (filters.material.length > 0 && !filters.material.includes(statue.material.toLowerCase())) return false;
-
-        // Price filter
-        if (statue.price < filters.minPrice || statue.price > filters.maxPrice) return false;
-
-        // Search filter
-        if (filters.search && !statue.name.toLowerCase().includes(filters.search.toLowerCase())) return false;
-
+        // if (activeCategory && statue.category !== activeCategory) return false;
+        if (search && !statue.name.toLowerCase().includes(search.toLowerCase())) return false;
         return true;
     });
 
@@ -174,76 +136,161 @@ const Statues = () => {
             <Header />
             <HeroSection />
 
-            {/* Main Content */}
-            <main className="container mx-auto px-4 py-12">
-                <div className="flex flex-col lg:flex-row gap-8">
-                    {/* Filters Sidebar */}
-                    <div className="lg:w-1/4">
-                        <FilterSection
-                            filters={filters}
-                            setFilters={setFilters}
-                            categories={categories}
-                            materials={materials}
-                        />
-                        <PremiumServices />
+            <main className="container mx-auto px-4 py-16">
+
+                {/* ── Section Heading ─────────────────────────────── */}
+                <div className="text-center mb-12">
+                    <p className="text-amber-500/70 text-xs tracking-[0.35em] uppercase mb-4">
+                        Handcrafted · Consecrated · Timeless
+                    </p>
+                    <h2 className="font-serif font-bold text-3xl md:text-4xl text-[rgb(253_230_138_/_0.9)]">
+                        Our Divine Collection
+                    </h2>
+
+                    {/* Ornamental divider */}
+                    <div className="flex items-center justify-center gap-4 mt-6">
+                        <span className="h-px w-24 bg-gradient-to-r from-transparent to-amber-700/60"></span>
+                        <span className="text-amber-600 text-sm">✦</span>
+                        <span className="h-px w-24 bg-gradient-to-l from-transparent to-amber-700/60"></span>
                     </div>
 
-                    {/* Statues Grid */}
-                    <div className="lg:w-3/4">
-                        <div className="flex justify-between items-center mb-8">
-                            <h2 className="font-serif font-bold text-2xl text-[rgb(253_230_138_/_0.9)]">
-                                Our Divine Collection <span className="text-amber-500/70">({filteredStatues.length} vigrahas)</span>
-                            </h2>
+                    <p className="text-amber-400/60 mt-6 max-w-2xl mx-auto leading-relaxed">
+                        Each vigraha is individually cast by hereditary sthapathis, following
+                        Agama and Silpa Shastra traditions passed down through generations.
+                    </p>
+                </div>
 
-                            <div className="flex items-center space-x-2">
-                                <span className="text-amber-400/70">Sort by:</span>
-                                <select className="bg-[#3e1d0d] border border-amber-800/40 text-amber-100 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-600">
-                                    <option>Featured</option>
-                                    <option>Price: Low to High</option>
-                                    <option>Price: High to Low</option>
-                                    <option>Highest Rated</option>
-                                    <option>Newest First</option>
-                                </select>
-                            </div>
-                        </div>
+                {/* ── Simple Filter Bar ───────────────────────────── */}
+                <div className="flex flex-col md:flex-row items-center justify-between gap-6 mb-14 border-y border-amber-900/30 py-6">
+                    {/* Category pills */}
+                    {/* <div className="flex flex-wrap items-center justify-center gap-2">
+                        {categories.map(cat => (
+                            <button
+                                key={cat.id}
+                                onClick={() => setActiveCategory(cat.id)}
+                                className={`px-5 py-2 rounded-full text-sm tracking-wide transition-all duration-300 border ${
+                                    activeCategory === cat.id
+                                        ? 'bg-amber-700 text-white border-amber-600 shadow-lg shadow-amber-900/40'
+                                        : 'bg-transparent text-amber-300/80 border-amber-800/40 hover:border-amber-600/70 hover:text-amber-200'
+                                }`}
+                            >
+                                {cat.name}
+                            </button>
+                        ))}
+                    </div> */}
 
-                        {filteredStatues.length === 0 ? (
-                            <div className="text-center py-12">
-                                <FaSearch className="text-amber-500 text-4xl mx-auto mb-4" />
-                                <h3 className="text-xl font-medium text-amber-200 mb-2">No vigrahas found</h3>
-                                <p className="text-amber-400/60">Try adjusting your filters to discover more sacred creations</p>
-                            </div>
-                        ) : (
-                            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-                                {filteredStatues.map(statue => (
-                                    <StatueCard
-                                        key={statue.id}
-                                        statue={statue}
-                                        onViewDetails={handleViewDetails}
-                                    />
-                                ))}
-                            </div>
-                        )}
-
-                        {/* Pagination */}
-                        {filteredStatues.length > 0 && (
-                            <div className="flex justify-center mt-12">
-                                <nav className="flex items-center space-x-2">
-                                    <button className="p-2 rounded-lg bg-[#3e1d0d] text-amber-300 hover:bg-amber-800/40 transition-colors border border-amber-800/30">
-                                        <FaChevronLeft />
-                                    </button>
-                                    <button className="w-10 h-10 rounded-lg bg-amber-700 text-white font-medium">1</button>
-                                    <button className="w-10 h-10 rounded-lg bg-[#3e1d0d] text-amber-300 hover:bg-amber-800/40 transition-colors border border-amber-800/30">2</button>
-                                    <button className="w-10 h-10 rounded-lg bg-[#3e1d0d] text-amber-300 hover:bg-amber-800/40 transition-colors border border-amber-800/30">3</button>
-                                    <span className="px-2 text-amber-500/60">...</span>
-                                    <button className="p-2 rounded-lg bg-[#3e1d0d] text-amber-300 hover:bg-amber-800/40 transition-colors border border-amber-800/30">
-                                        <FaChevronRight />
-                                    </button>
-                                </nav>
-                            </div>
-                        )}
+                    {/* Search */}
+                    <div className="relative w-full md:w-72 right-0">
+                        <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-amber-600/70 text-sm" />
+                        <input
+                            type="text"
+                            value={search}
+                            onChange={(e) => setSearch(e.target.value)}
+                            placeholder="Search the collection…"
+                            className="w-full bg-[#3e1d0d]/60 border border-amber-800/40 text-amber-100 placeholder-amber-500/40 rounded-full pl-11 pr-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-amber-600 focus:border-transparent transition-all"
+                        />
                     </div>
                 </div>
+
+                {/* ── Gallery ─────────────────────────────────────── */}
+                {filteredStatues.length === 0 ? (
+                    <div className="text-center py-20">
+                        <FaSearch className="text-amber-500 text-4xl mx-auto mb-4" />
+                        <h3 className="font-serif text-xl font-medium text-amber-200 mb-2">No vigrahas found</h3>
+                        <p className="text-amber-400/60">Try a different category or search to discover more sacred creations</p>
+                    </div>
+                ) : (
+                    <>
+                        <p className="text-amber-500/50 text-xs tracking-[0.25em] uppercase mb-8 text-center">
+                            Presenting {filteredStatues.length} {filteredStatues.length === 1 ? 'Vigraha' : 'Vigrahas'}
+                        </p>
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+                            {filteredStatues.map(statue => (
+                                <article
+                                    key={statue.id}
+                                    className="group relative bg-gradient-to-b from-[#1a0a03] to-[#0f0500] rounded-2xl overflow-hidden border border-amber-900/30 hover:border-amber-700/60 transition-all duration-500 hover:shadow-2xl hover:shadow-amber-900/30 hover:-translate-y-1"
+                                >
+                                    {/* Image */}
+                                    <div className="relative h-72 overflow-hidden">
+                                        <img
+                                            src={statue.image}
+                                            alt={statue.name}
+                                            className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                                        />
+                                        <div className="absolute inset-0 bg-gradient-to-t from-[#0f0500] via-transparent to-transparent"></div>
+
+                                        {/* Signature badge */}
+                                        {statue.isPremium && (
+                                            <div className="absolute top-4 left-4 flex items-center gap-1.5 bg-black/60 backdrop-blur-sm border border-amber-600/50 text-amber-300 text-[11px] tracking-[0.2em] uppercase px-3 py-1.5 rounded-full">
+                                                <FaGem className="text-amber-400 text-[10px]" />
+                                                Signature
+                                            </div>
+                                        )}
+
+                                        {/* Rating */}
+                                        <div className="absolute top-4 right-4 flex items-center gap-1 bg-black/60 backdrop-blur-sm text-amber-200 text-xs px-2.5 py-1.5 rounded-full border border-amber-800/40">
+                                            <FaStar className="text-amber-400 text-[10px]" />
+                                            {statue.rating}
+                                        </div>
+                                    </div>
+
+                                    {/* Body */}
+                                    <div className="p-6">
+                                        <p className="text-amber-500/70 text-[11px] tracking-[0.3em] uppercase mb-2">
+                                            {statue.material} · {statue.craft}
+                                        </p>
+
+                                        <h3 className="font-serif font-bold text-xl text-[rgb(253_230_138_/_0.9)] mb-3 leading-snug">
+                                            {statue.name}
+                                        </h3>
+
+                                        <p className="text-amber-400/60 text-sm leading-relaxed mb-5 line-clamp-2">
+                                            {statue.description}
+                                        </p>
+
+                                        {/* Craft specifications */}
+                                        <div className="flex items-center gap-5 text-amber-300/70 text-xs border-t border-amber-900/30 pt-4 mb-5">
+                                            <span className="flex items-center gap-1.5">
+                                                <FaRulerVertical className="text-amber-600" />
+                                                {statue.details.height}
+                                            </span>
+                                            <span className="flex items-center gap-1.5">
+                                                <FaWeightHanging className="text-amber-600" />
+                                                {statue.details.weight}
+                                            </span>
+                                            {statue.details.inStock && (
+                                                <span className="ml-auto text-amber-400/80 tracking-wide">
+                                                    Available
+                                                </span>
+                                            )}
+                                        </div>
+
+                                        {/* CTA */}
+                                        <button
+                                            onClick={() => handleViewDetails(statue)}
+                                            className="w-full py-3 rounded-xl bg-transparent border border-amber-700/50 text-amber-200 text-sm tracking-[0.15em] uppercase transition-all duration-300 hover:bg-amber-700 hover:text-white hover:border-amber-600 hover:shadow-lg hover:shadow-amber-900/40"
+                                        >
+                                            View Craftsmanship
+                                        </button>
+                                    </div>
+                                </article>
+                            ))}
+                        </div>
+                    </>
+                )}
+
+                {/* ── Closing ornament ────────────────────────────── */}
+                <div className="flex items-center justify-center gap-4 mt-20 mb-4">
+                    <span className="h-px w-32 bg-gradient-to-r from-transparent to-amber-800/50"></span>
+                    <span className="text-amber-700 text-xs">✦ ✦ ✦</span>
+                    <span className="h-px w-32 bg-gradient-to-l from-transparent to-amber-800/50"></span>
+                </div>
+                <p className="text-center text-amber-500/50 text-sm italic font-serif mb-16">
+                    Every creation is consecrated before it leaves our workshop.
+                </p>
+
+                <PremiumServices />
             </main>
 
             <StatueDetailModal

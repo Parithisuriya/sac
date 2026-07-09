@@ -59,7 +59,7 @@ const DivineGallery = ({ items }) => {
 
               <div className="p-6">
                 <div className="mb-3 flex items-center justify-between gap-3">
-                  <h3 className="font-serif text-xl text-white">{item.title}</h3>
+                  <h3 className="font-serif text-xl text-amber-50">{item.title}</h3>
                   <button
                     onClick={() => openModal(index)}
                     className="rounded-full border border-amber-300/30 bg-amber-400/10 p-2 text-amber-200 transition hover:bg-amber-400/20"
@@ -106,7 +106,7 @@ const DivineGallery = ({ items }) => {
               </button>
 
               <div className="mt-4 rounded-[1.25rem] border border-white/10 bg-[#100703]/90 p-6 text-center">
-                <h3 className="font-serif text-2xl text-white">{selectedImage.title}</h3>
+                <h3 className="font-serif text-2xl text-amber-50">{selectedImage.title}</h3>
                 <p className="mt-2 text-amber-300">{selectedImage.material}</p>
                 <p className="mt-3 text-sm leading-7 text-amber-50/75">{selectedImage.description}</p>
               </div>

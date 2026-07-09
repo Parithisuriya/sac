@@ -39,7 +39,7 @@ const HeroSection = () => {
   const activeSlide = slides[activeIndex];
 
   return (
-    <section className="relative isolate overflow-hidden bg-[#060301] text-white">
+    <section className="relative isolate overflow-hidden bg-[#060301] text-amber-50">
       <div className="absolute inset-0">
         <img
           src={activeSlide.image}
@@ -76,7 +76,7 @@ const HeroSection = () => {
               </Link>
               <Link
                 to="/contact"
-                className="rounded-full border border-white/20 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition hover:border-amber-300/50 hover:bg-white/15"
+                className="rounded-full border border-white/20 bg-white/10 px-6 py-3.5 text-sm font-semibold text-amber-50 backdrop-blur-md transition hover:border-amber-300/50 hover:bg-white/15"
               >
                 Book a Consultation
               </Link>
@@ -110,7 +110,7 @@ const HeroSection = () => {
                 <div className="flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.3em] text-amber-200">
                   <FaStarOfDavid /> Signature Piece
                 </div>
-                <h2 className="mt-2 text-xl font-semibold text-white">Temple-ready Panchaloha</h2>
+                <h2 className="mt-2 text-xl font-semibold text-amber-50">Temple-ready Panchaloha</h2>
                 <p className="mt-1 text-sm text-amber-50/80">
                   Custom consecration, sacred geometry, and heirloom-level finishing in every detail.
                 </p>

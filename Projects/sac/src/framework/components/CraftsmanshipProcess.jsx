@@ -36,7 +36,7 @@ const CraftsmanshipProcess = () => {
           <p className="mb-3 text-sm font-semibold uppercase tracking-[0.35em] text-amber-300/80">
             Sacred Craftsmanship
           </p>
-          <h2 className="font-serif text-3xl text-white sm:text-4xl">
+          <h2 className="font-serif text-3xl text-amber-50 sm:text-4xl">
             A disciplined process shaped by devotion and detail.
           </h2>
           <p className="mt-4 text-lg leading-8 text-amber-50/70">
@@ -56,7 +56,7 @@ const CraftsmanshipProcess = () => {
                 </div>
                 <span className="text-sm font-semibold tracking-[0.35em] text-amber-200/70">{step.number}</span>
               </div>
-              <h3 className="font-serif text-xl text-white">{step.title}</h3>
+              <h3 className="font-serif text-xl text-amber-50">{step.title}</h3>
               <p className="mt-3 text-sm leading-7 text-amber-50/70">{step.description}</p>
             </div>
           ))}
