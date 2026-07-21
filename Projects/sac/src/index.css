@@ -1,3 +1,73 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ink text-ivory antialiased;
+  }
+
+  ::selection {
+    background-color: #dfbc6b;
+    color: #0a0503;
+  }
+
+  /* Custom scrollbar — WebKit */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0a0503;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #835d1c;
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #a87a24;
+  }
+
+  /* Custom scrollbar — Firefox */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #835d1c #0a0503;
+  }
+}
+
+@layer components {
+  .luxe-card {
+    @apply rounded-2xl border border-gold-300/10 bg-gradient-to-b from-white/[0.04] to-transparent transition-all duration-500;
+  }
+
+  .luxe-card:hover {
+    @apply border-gold-300/30 -translate-y-1 shadow-[0_24px_60px_-20px_rgba(212,166,72,0.25)];
+  }
+}
+
+@layer utilities {
+  .text-gold-gradient {
+    background: linear-gradient(120deg, #f5e7c6, #dfbc6b 45%, #c9962f);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hairline {
+    display: inline-block;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(223, 188, 107, 0.6),
+      transparent
+    );
+  }
+}
